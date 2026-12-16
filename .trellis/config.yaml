@@ -1,0 +1,11 @@
+# GW-TRELLIS:HOOKS:BEGIN
+hooks:
+  after_create:
+    - "node ./.trellis/scripts/gw/on-task-event.mjs after_create"
+  after_start:
+    - "node ./.trellis/scripts/gw/on-task-event.mjs after_start"
+  after_finish:
+    - "node ./.trellis/scripts/gw/on-task-event.mjs after_finish"
+  after_archive:
+    - "node ./.trellis/scripts/gw/on-task-event.mjs after_archive"
+# GW-TRELLIS:HOOKS:END
