@@ -115,8 +115,9 @@ export const PLATFORM_REGISTRY = {
   },
   qoder: {
     id: "qoder",
-    name: "Qoder",
+    name: "Qoder / Qoder CN",
     cliFlag: "qoder",
+    aliases: ["qoder-cn", "qodercn"],
     configDir: ".qoder",
     supportsAgentSkills: false,
     skillsDir: ".qoder/skills",

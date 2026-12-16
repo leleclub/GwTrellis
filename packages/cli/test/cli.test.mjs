@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { runCli } from "../src/index.mjs";
 import { doctorCommand } from "../src/commands/doctor.mjs";
 import { syncCommand } from "../src/commands/sync.mjs";
+import { resolvePlatformId } from "../src/platforms.mjs";
 import { createLogger } from "../src/utils/logger.mjs";
 import { hasAllGwHooks, mergeConfigYamlHooks } from "../src/yaml-hooks.mjs";
 
@@ -274,6 +275,35 @@ describe("gw-trellis CLI", () => {
     assert.equal(mergedActive.includes("after_finish: []"), false);
     // Re-running must remain idempotent
     assert.equal(mergeConfigYamlHooks(mergedActive), mergedActive);
+  });
+
+  it("resolves qoder-cn and qodercn aliases to qoder and deduplicates", async () => {
+    assert.equal(resolvePlatformId("qoder"), "qoder");
+    assert.equal(resolvePlatformId("qoder-cn"), "qoder");
+    assert.equal(resolvePlatformId("qodercn"), "qoder");
+
+    const targetDir = makeTempDir();
+    const { logger } = createSilentLogger();
+    const code = await runCli(
+      [
+        "init",
+        "--target",
+        targetDir,
+        "--skip-upstream",
+        "--stack=",
+        "--platforms",
+        "qoder,qoder-cn",
+      ],
+      { logger },
+    );
+    assert.equal(code, 0);
+    assert.ok(fs.existsSync(path.join(targetDir, ".qoder/skills/gw-prd-zh/SKILL.md")));
+    assert.ok(fs.existsSync(path.join(targetDir, ".qoder/agents/gw-reviewer.md")));
+
+    const gwCfg = JSON.parse(
+      fs.readFileSync(path.join(targetDir, ".trellis/gw-config.json"), "utf8"),
+    );
+    assert.deepEqual(gwCfg.platforms, ["qoder"]);
   });
 
   it("bin entrypoint handles --help and mr --dry-run safely", () => {
