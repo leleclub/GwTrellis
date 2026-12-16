@@ -18,9 +18,14 @@ export function resolvePlatformId(nameOrFlag) {
   if (PLATFORM_REGISTRY[normalized]) {
     return normalized;
   }
-  return PLATFORM_IDS.find(
-    (id) => PLATFORM_REGISTRY[id].cliFlag.toLowerCase() === normalized,
-  ) ?? null;
+  return PLATFORM_IDS.find((id) => {
+    const entry = PLATFORM_REGISTRY[id];
+    if (entry.cliFlag.toLowerCase() === normalized) {
+      return true;
+    }
+    return Array.isArray(entry.aliases) &&
+      entry.aliases.some((alias) => alias.toLowerCase() === normalized);
+  }) ?? null;
 }
 
 /**

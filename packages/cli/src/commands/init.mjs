@@ -49,13 +49,15 @@ export async function initCommand(argv, { logger = createLogger() } = {}) {
     ? validateStacks(splitCsvOption(flags.stack))
     : getAvailableStackIds();
 
-  const requestedPlatforms = splitCsvOption(flags.platforms).map((item) => {
-    const id = resolvePlatformId(item);
-    if (!id) {
-      throw new Error(`未知平台 "${item}"`);
-    }
-    return id;
-  });
+  const requestedPlatforms = [...new Set(
+    splitCsvOption(flags.platforms).map((item) => {
+      const id = resolvePlatformId(item);
+      if (!id) {
+        throw new Error(`未知平台 "${item}"`);
+      }
+      return id;
+    }),
+  )];
 
   if (!flags["skip-upstream"]) {
     const upstreamArgs = [];
