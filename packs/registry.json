@@ -1,0 +1,113 @@
+{
+  "version": "0.1.0",
+  "packs": [
+    {
+      "id": "common",
+      "category": "specs",
+      "title": "团队通用工程规范",
+      "description": "团队研发工作流约定、Git 分支/提交规范、通用安全基线与检查索引",
+      "sourceDir": "specs/common",
+      "targetDir": ".trellis/spec/guides",
+      "defaultEnabled": true
+    },
+    {
+      "id": "java-spring",
+      "category": "specs",
+      "title": "Java / Spring Boot 后端规范包",
+      "description": "分层架构、REST API 设计、MyBatis-Plus/JPA 事务与持久化、单测及安全实践",
+      "sourceDir": "specs/java-spring",
+      "targetDir": ".trellis/spec/backend",
+      "defaultEnabled": true
+    },
+    {
+      "id": "vue-ts",
+      "category": "specs",
+      "title": "Vue 3 / TypeScript 前端规范包",
+      "description": "TypeScript 严格类型、Composition API、Pinia 状态与 API 层、性能与 XSS 防护",
+      "sourceDir": "specs/vue-ts",
+      "targetDir": ".trellis/spec/frontend",
+      "defaultEnabled": true
+    },
+    {
+      "id": "zh-standard",
+      "category": "workflow",
+      "title": "中文研发流程与门禁模板",
+      "description": "中文 PRD 模板、技术方案设计模板、MR 合并前评审检查清单",
+      "sourceDir": "workflow",
+      "targetDir": ".trellis/templates/gw",
+      "defaultEnabled": true
+    },
+    {
+      "id": "gw-prd-zh",
+      "category": "skills",
+      "title": "中文 PRD 梳理技能",
+      "description": "按团队模板引导需求澄清、提取需求单号并生成结构化 prd.md",
+      "sourceDir": "skills/gw-prd-zh",
+      "targetDir": ".agents/skills/gw-prd-zh",
+      "defaultEnabled": true
+    },
+    {
+      "id": "gw-code-review",
+      "category": "skills",
+      "title": "团队代码评审技能",
+      "description": "基于 git diff 对照前后端与安全 Spec 开展审查，附 file:line 证据与误报核验",
+      "sourceDir": "skills/gw-code-review",
+      "targetDir": ".agents/skills/gw-code-review",
+      "defaultEnabled": true
+    },
+    {
+      "id": "gw-unit-test",
+      "category": "skills",
+      "title": "单元测试补齐技能",
+      "description": "针对 Java (JUnit 5/Mockito) 与 Vue/TS (Vitest) 补齐边界与异常单测并执行验证",
+      "sourceDir": "skills/gw-unit-test",
+      "targetDir": ".agents/skills/gw-unit-test",
+      "defaultEnabled": true
+    },
+    {
+      "id": "gw-security-audit",
+      "category": "skills",
+      "title": "安全基线审计技能",
+      "description": "扫描密钥泄露、越权 IDOR、注入、XSS、SSRF 与敏感日志脱敏风险",
+      "sourceDir": "skills/gw-security-audit",
+      "targetDir": ".agents/skills/gw-security-audit",
+      "defaultEnabled": true
+    },
+    {
+      "id": "gw-reviewer",
+      "category": "agents",
+      "title": "代码评审子代理",
+      "description": "独立负责变更审查、Spec 一致性与门禁核查的子代理",
+      "sourceDir": "agents/gw-reviewer.md",
+      "targetDir": ".trellis/agents/gw-reviewer.md",
+      "defaultEnabled": true
+    },
+    {
+      "id": "gw-tester",
+      "category": "agents",
+      "title": "测试验证子代理",
+      "description": "负责补充测试用例、边界回归与测试报告输出的子代理",
+      "sourceDir": "agents/gw-tester.md",
+      "targetDir": ".trellis/agents/gw-tester.md",
+      "defaultEnabled": true
+    },
+    {
+      "id": "gw-security",
+      "category": "agents",
+      "title": "安全审计子代理",
+      "description": "负责对改动执行安全基线核查与修复建议输出的子代理",
+      "sourceDir": "agents/gw-security.md",
+      "targetDir": ".trellis/agents/gw-security.md",
+      "defaultEnabled": true
+    },
+    {
+      "id": "enterprise-hooks",
+      "category": "hooks",
+      "title": "企业工具链生命周期钩子",
+      "description": "对接飞书/企微/钉钉通知、禅道/Jira/自定义需求单同步与 GitLab/Gitea MR",
+      "sourceDir": "hooks",
+      "targetDir": ".trellis/scripts/gw",
+      "defaultEnabled": true
+    }
+  ]
+}

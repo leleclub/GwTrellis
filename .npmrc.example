@@ -1,0 +1,10 @@
+# GwTrellis 内网 npm 私有源配置示例（复制为 .npmrc 或写入用户 ~/.npmrc）
+# 1. 全局私有源（例如 Nexus / Verdaccio）
+# registry=https://nexus.internal.example.com/repository/npm-group/
+
+# 2. 按作用域指定团队内部包源
+# @gw:registry=https://nexus.internal.example.com/repository/npm-hosted/
+
+# 3. 如内网使用自签名证书，可配置 CA 或关闭严格校验（仅限内网受信任环境）
+# cafile=/path/to/internal-ca.pem
+# strict-ssl=true

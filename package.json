@@ -1,0 +1,25 @@
+{
+  "name": "gw-trellis",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Team-customized AI R&D standards and workflow overlay built on mindfold-ai/Trellis",
+  "bin": {
+    "gw-trellis": "./packages/cli/bin/gw-trellis.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "packages/cli/bin",
+    "packages/cli/src",
+    "packs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test packages/cli/test/*.test.mjs",
+    "cli": "node ./packages/cli/bin/gw-trellis.mjs",
+    "packs": "node ./packages/cli/bin/gw-trellis.mjs packs list"
+  },
+  "license": "MIT"
+}

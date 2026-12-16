@@ -1,0 +1,51 @@
+{
+  "version": "0.1.0",
+  "stacks": [
+    "java-spring",
+    "vue-ts"
+  ],
+  "platforms": [],
+  "paths": {
+    "backendSpecDir": ".trellis/spec/backend",
+    "frontendSpecDir": ".trellis/spec/frontend",
+    "guidesSpecDir": ".trellis/spec/guides"
+  },
+  "integrations": {
+    "notify": {
+      "enabled": false,
+      "provider": "feishu",
+      "webhookEnv": "GW_NOTIFY_WEBHOOK",
+      "secretEnv": "GW_NOTIFY_SECRET",
+      "events": [
+        "after_create",
+        "after_finish",
+        "after_archive"
+      ],
+      "dryRun": false
+    },
+    "issueTracker": {
+      "enabled": false,
+      "provider": "zentao",
+      "baseUrl": "",
+      "tokenEnv": "GW_ISSUE_TOKEN",
+      "issuePattern": "([A-Z]+-\\d+|#\\d+)",
+      "events": [
+        "after_start",
+        "after_finish",
+        "after_archive"
+      ],
+      "dryRun": false
+    },
+    "gitPlatform": {
+      "enabled": false,
+      "provider": "gitlab",
+      "baseUrl": "",
+      "projectId": "",
+      "tokenEnv": "GW_GIT_TOKEN",
+      "targetBranch": "main",
+      "branchPattern": "^(feat|fix|hotfix|refactor|chore|docs)/[A-Za-z0-9._-]+$",
+      "enforceBranchOnStart": false,
+      "dryRun": false
+    }
+  }
+}
