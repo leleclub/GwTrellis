@@ -19,7 +19,7 @@ function readJsonSafe(filePath) {
     return null;
   }
   const raw = fs.readFileSync(filePath, "utf8");
-  return JSON.parse(raw);
+  return JSON.parse(raw.replace(/^\uFEFF/, ""));
 }
 
 function loadTaskContext(taskPath) {
@@ -143,7 +143,10 @@ const isMain = process.argv[1] &&
 if (isMain) {
   const args = parseArgs(process.argv.slice(2));
   handleTaskEvent(args)
-    .then(() => {
+    .then((res) => {
+      if (args.dryRun) {
+        process.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
+      }
       process.exitCode = 0;
     })
     .catch((err) => {

@@ -221,12 +221,39 @@ describe("GwTrellis enterprise hook adapters", () => {
     assert.equal(brokenRes.ok, true);
     assert.ok(stderrChunks.join("").includes("warning:"));
 
-    // Spawn CLI hook directly with missing TASK_JSON_PATH -> must exit 0
+    // Spawn CLI hook directly with missing TASK_JSON_PATH -> must exit 0 and print dry-run JSON
     const proc = spawnSync(
       process.execPath,
       [HOOK_SCRIPT, "after_create", "--dry-run", "--config", configPath],
       { cwd: dir, encoding: "utf8", env: { ...process.env, TASK_JSON_PATH: "" } },
     );
     assert.equal(proc.status, 0);
+    const parsedStdout = JSON.parse(proc.stdout);
+    assert.equal(parsedStdout.ok, true);
+    assert.equal(parsedStdout.event, "after_create");
+
+    // UTF-8 BOM (common in Windows PowerShell 5.1) must parse cleanly
+    const bomConfigPath = path.join(dir, ".trellis", "gw-config-bom.json");
+    const bomTaskPath = path.join(taskDir, "task-bom.json");
+    fs.writeFileSync(
+      bomConfigPath,
+      `\uFEFF${JSON.stringify({ integrations: { notify: { enabled: true, provider: "feishu", events: ["after_finish"], dryRun: true } } })}`,
+      "utf8",
+    );
+    fs.writeFileSync(
+      bomTaskPath,
+      `\uFEFF${JSON.stringify({ name: "bom-task", title: "BOM 兼容测试", status: "in_progress" })}`,
+      "utf8",
+    );
+    const bomProc = spawnSync(
+      process.execPath,
+      [HOOK_SCRIPT, "after_finish", "--dry-run", "--config", bomConfigPath, "--task", bomTaskPath],
+      { cwd: dir, encoding: "utf8" },
+    );
+    assert.equal(bomProc.status, 0);
+    assert.equal(bomProc.stderr, "");
+    const bomResult = JSON.parse(bomProc.stdout);
+    assert.equal(bomResult.ok, true);
+    assert.equal(bomResult.results.notify.payload.msg_type, "interactive");
   });
 });

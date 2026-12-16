@@ -34,7 +34,7 @@ export function readJsonIfExists(filePath) {
   if (raw === null) {
     return null;
   }
-  return JSON.parse(raw);
+  return JSON.parse(raw.replace(/^\uFEFF/, ""));
 }
 
 /**
